@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тает во рту - Создай свой десерт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffe6ea 0%, #fff5e6 50%, #e6f3ff 100%);
+            min-height: 100vh;
+            color: #5a5a5a;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(to bottom, #fff9fb, #fff);
+            padding: 40px 20px 30px;
+            text-align: left;
+            box-shadow: 0 4px 20px rgba(128, 0, 32, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #800020, #c9a8a8, #ffb6c1);
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 3.5rem;
+            color: #800020;
+            text-shadow: 2px 2px 4px rgba(128, 0, 32, 0.2);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .header-image {
+            max-width: 500px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(128, 0, 32, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .header-image:hover {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        .header-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #a52a2a;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .builder-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #800020;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        /* Builder Layout */
+        .builder-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 500px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Selection Panels */
+        .selection-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #800020;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ffb6c1;
+            font-weight: 700;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-item {
+            background: linear-gradient(135deg, #fff5f7, #fff);
+            border: 3px solid #ffe4e8;
+            border-radius: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .option-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+            border-color: #ffb6c1;
+        }
+
+        .option-item.active {
+            background: linear-gradient(135deg, #ffb6c1, #ffd4dc);
+            border-color: #800020;
+            color: #800020;
+            box-shadow: 0 4px 15px rgba(128, 0, 32, 0.2);
+        }
+
+        .option-icon {
+            font-size: 2rem;
+        }
+
+        /* 3D Cake Preview */
+        .preview-container {
+            position: sticky;
+            top: 20px;
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .preview-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #800020;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .cake-scene {
+            width: 300px;
+            height: 400px;
+            margin: 0 auto;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .cake-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-10deg) rotateY(20deg);
+            transition: transform 0.5s ease;
+        }
+
+        .cake-3d:hover {
+            transform: rotateX(-5deg) rotateY(0deg);
+        }
+
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .layer-vanilla {
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c4 50%, #d4c4b0 100%);
+        }
+
+        .layer-chocolate {
+            background: linear-gradient(135deg, #8b6f47 0%, #6b5437 50%, #5a4630 100%);
+        }
+
+        .layer-strawberry {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff9eb5 50%, #ff85a2 100%);
+        }
+
+        .layer-matcha {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 50%, #81c784 100%);
+        }
+
+        .cream-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cream-vanilla {
+            background: linear-gradient(135deg, #fff8dc 0%, #fff5cc 50%, #fff0b3 100%);
+        }
+
+        .cream-chocolate {
+            background: linear-gradient(135deg, #6b4423 0%, #5a3a1a 50%, #4a3014 100%);
+        }
+
+        .cream-strawberry {
+            background: linear-gradient(135deg, #ffb7c5 0%, #ff9eb5 50%, #ff85a2 100%);
+        }
+
+        .cream-blueberry {
+            background: linear-gradient(135deg, #b8c5ff 0%, #a5b5ff 50%, #92a5ff 100%);
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .plate {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 40px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Controls */
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #ffb6c1, #ff9eb5);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 182, 193, 0.6);
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
+            color: #666;
+        }
+
+        .btn-clear:hover {
+            background: linear-gradient(135deg, #d0d0d0, #c0c0c0);
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, #800020, #a52a2a);
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(128, 0, 32, 0.3);
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(128, 0, 32, 0.4);
+        }
+
+        /* Cake Info */
+        .cake-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff5f7, #fff);
+            border-radius: 15px;
+            font-size: 0.95rem;
+            color: #666;
+            min-height: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .builder-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-container {
+                position: relative;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .cake-scene {
+                width: 250px;
+                height: 350px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes layerAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .cake-layer.appearing,
+        .cream-layer.appearing {
+            animation: layerAppear 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="header-title">Тает во рту</h1>
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&h=400&fit=crop" 
+             alt="Кусочек тортика" 
+             class="header-image">
+        <h2 class="header-subtitle">Создай свой десерт</h2>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h3 class="builder-title">🎂 Собери свой 3D десерт</h3>
+        
+        <div class="builder-wrapper">
+            <!-- Left Panel - Cake Layers -->
+            <div class="left-panel">
+                <div class="selection-panel">
+                    <h4 class="panel-title">🍰 Коржи</h4>
+                    <div class="options-grid">
+                        <div class="option-item" data-type="layer" data-value="vanilla" data-color="#f5e6d3">
+                            <span class="option-icon">🧁</span>
+                            <span>Ванильный</span>
+                        </div>
+                        <div class="option-item" data-type="layer" data-value="chocolate" data-color="#8b6f47">
+                            <span class="option-icon">🍫</span>
+                            <span>Шоколадный</span>
+                        </div>
+                        <div class="option-item" data-type="layer" data-value="strawberry" data-color="#ffb6c1">
+                            <span class="option-icon">🍓</span>
+                            <span>Клубничный</span>
+                        </div>
+                        <div class="option-item" data-type="layer" data-value="matcha" data-color="#c8e6c9">
+                            <span class="option-icon">🍵</span>
+                            <span>Матча</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selection-panel">
+                    <h4 class="panel-title">🍒 Украшения</h4>
+                    <div class="options-grid">
+                        <div class="option-item" data-type="decoration" data-value="strawberry" data-emoji="🍓">
+                            <span class="option-icon">🍓</span>
+                            <span>Клубника</span>
+                        </div>
+                        <div class="option-item" data-type="decoration" data-value="cherry" data-emoji="🍒">
+                            <span class="option-icon">🍒</span>
+                            <span>Вишня</span>
+                        </div>
+                        <div class="option-item" data-type="decoration" data-value="blueberry" data-emoji="🫐">
+                            <span class="option-icon">🫐</span>
+                            <span>Черника</span>
+                        </div>
+                        <div class="option-item" data-type="decoration" data-value="flower" data-emoji="🌸">
+                            <span class="option-icon">🌸</span>
+                            <span>Цветы</span>
+                        </div>
+                        <div class="option-item" data-type="decoration" data-value="candle" data-emoji="🕯️">
+                            <span class="option-icon">🕯️</span>
+                            <span>Свечки</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - 3D Preview -->
+            <div class="preview-container">
+                <h4 class="preview-title">Ваш десерт</h4>
+                <div class="cake-scene">
+                    <div class="cake-3d" id="cake3d">
+                        <div class="plate"></div>
+                        <!-- Layers will be added here dynamically -->
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-add" onclick="addToCake()">Добавить слой</button>
+                    <button class="btn btn-clear" onclick="clearCake()">Очистить</button>
+                </div>
+                
+                <div class="cake-info" id="cakeInfo">
+                    Выберите ингредиенты и нажмите "Добавить слой"
+                </div>
+                
+                <button class="btn btn-order" onclick="orderCake()">🛒 Оформить заказ</button>
+            </div>
+
+            <!-- Right Panel - Cream -->
+            <div class="right-panel">
+                <div class="selection-panel">
+                    <h4 class="panel-title">🧁 Крем</h4>
+                    <div class="options-grid">
+                        <div class="option-item" data-type="cream" data-value="vanilla" data-color="#fff8dc">
+                            <span class="option-icon">🥛</span>
+                            <span>Ванильный</span>
+                        </div>
+                        <div class="option-item" data-type="cream" data-value="chocolate" data-color="#6b4423">
+                            <span class="option-icon">🍫</span>
+                            <span>Шоколадный</span>
+                        </div>
+                        <div class="option-item" data-type="cream" data-value="strawberry" data-color="#ffb7c5">
+                            <span class="option-icon">🍓</span>
+                            <span>Клубничный</span>
+                        </div>
+                        <div class="option-item" data-type="cream" data-value="blueberry" data-color="#b8c5ff">
+                            <span class="option-icon">🫐</span>
+                            <span>Черничный</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selection-panel">
+                    <h4 class="panel-title">💡 Подсказки</h4>
+                    <div style="color: #888; font-size: 0.9rem; line-height: 1.6;">
+                        <p style="margin-bottom: 10px;">✨ <strong>Как собрать:</strong></p>
+                        <ol style="padding-left: 20px; margin-bottom: 10px;">
+                            <li>Выберите корж</li>
+                            <li>Добавьте крем</li>
+                            <li>Повторите для многослойности</li>
+                            <li>Украсьте сверху</li>
+                        </ol>
+                        <p>🎨 <strong>Совет:</strong> Наведите на торт, чтобы повернуть его!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let selectedLayer = null;
+        let selectedCream = null;
+        let selectedDecoration = null;
+        let cakeLayers = [];
+        let layerCount = 0;
+
+        // Option selection
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const type = this.dataset.type;
+                const value = this.dataset.value;
+                
+                // Remove active class from same type
+                document.querySelectorAll(`[data-type="${type}"]`).forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                if (type === 'layer') {
+                    selectedLayer = { value, color: this.dataset.color };
+                } else if (type === 'cream') {
+                    selectedCream = { value, color: this.dataset.color };
+                } else if (type === 'decoration') {
+                    selectedDecoration = { value, emoji: this.dataset.emoji };
+                }
+                
+                updateInfo();
+            });
+        });
+
+        function addToCake() {
+            const cake3d = document.getElementById('cake3d');
+            
+            if (selectedLayer) {
+                layerCount++;
+                const layer = document.createElement('div');
+                layer.className = `cake-layer layer-${selectedLayer.value} appearing`;
+                const height = 30 + Math.random() * 10;
+                const width = 200 - (cakeLayers.length * 5);
+                layer.style.width = width + 'px';
+                layer.style.height = height + 'px';
+                layer.style.bottom = (60 + cakeLayers.length * 35) + 'px';
+                layer.style.zIndex = layerCount;
+                cake3d.appendChild(layer);
+                cakeLayers.push({ type: 'layer', value: selectedLayer.value });
+            }
+            
+            if (selectedCream) {
+                layerCount++;
+                const cream = document.createElement('div');
+                cream.className = `cream-layer cream-${selectedCream.value} appearing`;
+                const width = 205 - (cakeLayers.length * 5);
+                cream.style.width = width + 'px';
+                cream.style.height = '15px';
+                cream.style.bottom = (60 + cakeLayers.length * 35) + 'px';
+                cream.style.zIndex = layerCount;
+                cake3d.appendChild(cream);
+                cakeLayers.push({ type: 'cream', value: selectedCream.value });
+            }
+            
+            if (selectedDecoration && cakeLayers.length > 0) {
+                const decor = document.createElement('div');
+                decor.className = 'decoration';
+                decor.textContent = selectedDecoration.emoji;
+                decor.style.bottom = (60 + cakeLayers.length * 35 + 20) + 'px';
+                decor.style.left = (150 + Math.random() * 100) + 'px';
+                decor.style.animationDelay = Math.random() * 2 + 's';
+                cake3d.appendChild(decor);
+                cakeLayers.push({ type: 'decoration', value: selectedDecoration.value });
+            }
+            
+            updateInfo();
+            
+            // Remove appearing class after animation
+            setTimeout(() => {
+                document.querySelectorAll('.appearing').forEach(el => el.classList.remove('appearing'));
+            }, 500);
+        }
+
+        function clearCake() {
+            const cake3d = document.getElementById('cake3d');
+            const plate = cake3d.querySelector('.plate');
+            cake3d.innerHTML = '';
+            cake3d.appendChild(plate);
+            cakeLayers = [];
+            layerCount = 0;
+            updateInfo();
+        }
+
+        function updateInfo() {
+            const info = document.getElementById('cakeInfo');
+            if (cakeLayers.length === 0) {
+                info.textContent = 'Выберите ингредиенты и нажмите "Добавить слой"';
+            } else {
+                const layers = cakeLayers.filter(l => l.type === 'layer').length;
+                const creams = cakeLayers.filter(l => l.type === 'cream').length;
+                const decors = cakeLayers.filter(l => l.type === 'decoration').length;
+                info.textContent = `Слоёв: ${layers} | Крема: ${creams} | Украшений: ${decors}`;
+            }
+        }
+
+        function orderCake() {
+            if (cakeLayers.length === 0) {
+                alert('Сначала соберите ваш десерт! 🎂');
+                return;
+            }
+            
+            const layers = cakeLayers.filter(l => l.type === 'layer').map(l => l.value);
+            const creams = cakeLayers.filter(l => l.type === 'cream').map(l => l.value);
+            const decors = cakeLayers.filter(l => l.type === 'decoration').map(l => l.value);
+            
+            const orderText = `Ваш заказ:\n\nКоржи: ${layers.join(', ') || 'нет'}\nКрем: ${creams.join(', ') || 'нет'}\nУкрашения: ${decors.join(', ') || 'нет'}\n\nСпасибо за заказ! 🎉`;
+            alert(orderText);
+        }
+
+        // 3D rotation on mouse move
+        const cake3d = document.getElementById('cake3d');
+        const scene = document.querySelector('.cake-scene');
+        
+        scene.addEventListener('mousemove', (e) => {
+            const rect = scene.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateY = ((x - centerX) / centerX) * 20;
+            const rotateX = -10 - ((y - centerY) / centerY) * 10;
+            
+            cake3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        
+        scene.addEventListener('mouseleave', () => {
+            cake3d.style.transform = 'rotateX(-10deg) rotateY(20deg)';
+        });
+    </script>
+</body>
+</html>
